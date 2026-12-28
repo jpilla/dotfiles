@@ -44,7 +44,15 @@ setopt interactive_comments
 # ================================
 export FZF_DEFAULT_COMMAND='rg --files --hidden --follow --glob "!.git/*"'
 export FZF_CTRL_T_COMMAND="$FZF_DEFAULT_COMMAND"
-export FZF_ALT_C_COMMAND='fd --type d --hidden --follow --exclude .git'
+if command -v fd >/dev/null 2>&1; then
+  _fd=fd
+elif command -v fdfind >/dev/null 2>&1; then
+  _fd=fdfind
+fi
+if [[ -n $_fd ]]; then
+  export FZF_ALT_C_COMMAND="$_fd --type d --hidden --follow --exclude .git"
+fi
+unset _fd
 
 # Nice Ctrl-R history UI (fzf)
 if command -v fzf >/dev/null 2>&1; then
